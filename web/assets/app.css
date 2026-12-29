@@ -1,0 +1,91 @@
+/* MD-42 Dealer Records — components the shared kit does not carry, built from
+   its tokens so both themes work. No inline styles anywhere: the page's CSP
+   would block them silently. */
+
+.tabs { margin: 18px 0; }
+.panel { margin: 0 0 22px; }
+.card { background: var(--surface); border: 1px solid var(--line); border-radius: var(--radius); padding: 18px 20px; box-shadow: var(--shadow); }
+.panel h2 { margin: 0 0 8px; font-size: 1.2rem; }
+.panel h3.sub, h2.sub { margin: 24px 0 8px; font-size: 1rem; }
+.panel p.hint { font-size: .87rem; color: var(--ink-2); max-width: 75ch; margin: 0 0 12px; }
+.scope { margin-top: 8px; }
+
+.flash { font-size: .9rem; border-radius: 8px; padding: 10px 14px; margin: 16px 0 0; border: 1px solid var(--line); background: var(--surface-2); color: var(--ink); }
+.flash[data-level="bad"] { border-left: 4px solid var(--bad); }
+.flash[data-level="ok"] { border-left: 4px solid var(--ok); }
+.empty { font-size: .9rem; color: var(--ink-2); }
+
+.chainline { margin: 14px 0 0; font-size: .85rem; color: var(--ink-2); }
+.chainline .bad, .verdict.bad { color: var(--bad); font-weight: 700; }
+
+.grid-form { display: grid; grid-template-columns: 1fr 1fr; gap: 0 14px; margin: 6px 0 4px; }
+.grid-form .wide { grid-column: 1 / -1; }
+.grid-form .field { min-width: 0; }
+.grid-form input:not([type=checkbox]), .grid-form select, .grid-form textarea { width: 100%; font: inherit; font-size: .95rem; padding: 9px 11px; border-radius: 8px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+.grid-form textarea { resize: vertical; }
+.field.check { display: flex; align-items: center; gap: 8px; align-self: end; }
+.field.check label { margin: 0; font-weight: 500; font-size: .88rem; color: var(--ink-2); }
+.field.check input { width: 18px; height: 18px; flex: none; }
+a.btn { display: inline-block; text-decoration: none; color: var(--ink); }
+
+/* status chips */
+.chip { display: inline-block; font-family: var(--mono); font-size: .74rem; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line-2); background: var(--surface-2); color: var(--ink); white-space: nowrap; }
+.chip.red { border-color: var(--bad); color: var(--bad); }
+.chip.amber { border-color: var(--warn); color: var(--ink); }
+.chip.green { border-color: var(--ok); color: var(--ink); }
+
+/* certificate cards */
+.cert { border: 1px solid var(--line); border-left: 4px solid var(--line-2); border-radius: var(--radius); padding: 14px 16px; margin: 0 0 14px; background: var(--surface); }
+.cert.red { border-left-color: var(--bad); }
+.cert.amber { border-left-color: var(--warn); }
+.cert.green { border-left-color: var(--ok); }
+.cert h3 { margin: 0 0 4px; font-size: 1rem; overflow-wrap: anywhere; }
+.cert .msg { margin: 8px 0; font-size: .92rem; }
+.cert .meta { font-size: .82rem; color: var(--ink-2); overflow-wrap: anywhere; }
+.payform { display: grid; grid-template-columns: 90px 1fr 1fr auto; gap: 8px; align-items: end; margin-top: 10px; }
+.payform label { font-size: .78rem; color: var(--ink-2); display: block; }
+.payform input, .payform select { width: 100%; font: inherit; font-size: .88rem; padding: 7px 9px; border-radius: 7px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+
+/* tables: a scroll box on a wide screen, stacked label/value rows on a phone */
+.tablewrap { overflow-x: auto; margin: 8px 0; }
+table.rows { width: 100%; border-collapse: collapse; font-size: .86rem; }
+table.rows th, table.rows td { text-align: left; padding: 7px 6px; border-bottom: 1px solid var(--line); vertical-align: top; }
+table.rows th { font-size: .76rem; color: var(--ink-2); font-weight: 600; }
+table.rows td.num, table.rows th.num { text-align: right; font-family: var(--mono); font-variant-numeric: tabular-nums; white-space: nowrap; }
+table.rows td.mono { font-family: var(--mono); font-size: .8rem; white-space: nowrap; }
+table.rows td.nowrap { white-space: nowrap; }
+table.rows tr.cancelled td { text-decoration: line-through; color: var(--ink-2); }
+table.rows tr.cancelled td.why { text-decoration: none; }
+table.rows tr.flag td { background: color-mix(in srgb, var(--bad) 7%, transparent); }
+table.rows button { font: inherit; font-size: .78rem; cursor: pointer; padding: 4px 9px; border-radius: 7px; border: 1px solid var(--line-2); background: var(--surface); color: var(--ink); }
+.tag2 { display: inline-block; font-size: .72rem; font-weight: 700; padding: 1px 6px; border-radius: 5px; border: 1px solid var(--bad); color: var(--bad); margin-left: 4px; }
+.tag2.info { border-color: var(--line-2); color: var(--ink-2); }
+
+@media (max-width: 720px) {
+  .grid-form { grid-template-columns: 1fr; }
+  .payform { grid-template-columns: 1fr 1fr; }
+  table.rows thead { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); }
+  table.rows, table.rows tbody, table.rows tr, table.rows td { display: block; width: 100%; }
+  table.rows tr { border: 1px solid var(--line); border-radius: 8px; margin: 0 0 10px; padding: 6px 10px; }
+  table.rows td { display: grid; grid-template-columns: 38% 1fr; gap: 8px; border: 0; padding: 4px 0; text-align: left; }
+  table.rows td.num, table.rows td.mono, table.rows td.nowrap { text-align: left; white-space: normal; overflow-wrap: anywhere; }
+  table.rows td::before { content: attr(data-label); font-size: .76rem; color: var(--ink-2); font-weight: 600; font-family: var(--sans); }
+  .tablewrap { overflow-x: visible; }
+}
+
+/* trace */
+.trace { border: 1px solid var(--line); border-left: 4px solid var(--tool); border-radius: var(--radius); padding: 14px 16px; margin: 12px 0; }
+.trace.not-in-records { border-left-color: var(--bad); }
+.trace.none-sold { border-left-color: var(--warn); }
+.trace .verdict { font-size: .98rem; margin: 0 0 8px; }
+.trace .lookalikes { border: 1px dashed var(--bad); border-radius: 8px; padding: 10px 12px; margin: 10px 0; }
+.trace .lookalikes h4, .trace h4 { margin: 8px 0 4px; font-size: .9rem; }
+
+.verify { margin: 10px 0; padding: 12px 14px; border-radius: 8px; border: 1px solid var(--line); }
+.verify.ok { border-left: 4px solid var(--ok); }
+.verify.bad { border-left: 4px solid var(--bad); }
+.verify .hash { font-family: var(--mono); font-size: .8rem; overflow-wrap: anywhere; }
+
+.foot a { text-decoration: underline; text-underline-offset: 3px; }
+.panel p.hint, .note, .flash, .chainline { overflow-wrap: anywhere; }
+.topbar .brand { white-space: nowrap; }

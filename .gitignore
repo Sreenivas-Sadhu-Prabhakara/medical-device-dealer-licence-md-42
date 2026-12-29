@@ -1,0 +1,6 @@
+/medical-device-dealer-licence-md-42
+*-data.json
+*-data.json.tmp-*
+*.csv
+.tmp/
+.DS_Store

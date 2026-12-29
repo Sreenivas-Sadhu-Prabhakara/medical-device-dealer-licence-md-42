@@ -1,0 +1,255 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'; connect-src 'self'">
+<meta name="robots" content="noindex, nofollow">
+<title>Medical Device Dealer: MD-42 Registration &amp; Sale Records · Open MSME</title>
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+<link rel="stylesheet" href="assets/app.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> MD-42 Dealer Records <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <span class="tag" id="data-file" title="Where your records are stored"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Health · India · medical device sellers</p>
+    <h1>MD-42 registration, device purchase and sale records, and recall trace</h1>
+    <p class="lede">Keep the record-set a Medical Device Officer asks to see: your Form MD-42 registration certificate and its five-yearly retention fee, every purchase and sale with batch, expiry and maker, and a recall log that finds which customers got an affected batch.</p>
+    <div class="who">
+      <span class="pill">Wholesalers, distributors, retailers of medical devices</span>
+      <span class="pill reg">Medical Devices Rules 2017, rules 87A–87D (G.S.R. 754(E))</span>
+      <span class="pill">Runs on your machine</span>
+    </div>
+  </section>
+
+  <p class="flash" id="flash" role="status" aria-live="polite" hidden></p>
+  <div class="chainline" id="chainline"></div>
+
+  <nav class="tabs seg" aria-label="Sections">
+    <button type="button" data-tab="vault" aria-pressed="true">MD-42 vault</button>
+    <button type="button" data-tab="devices" aria-pressed="false">Devices</button>
+    <button type="button" data-tab="purchases" aria-pressed="false">Purchases</button>
+    <button type="button" data-tab="sales" aria-pressed="false">Sales</button>
+    <button type="button" data-tab="recalls" aria-pressed="false">Recalls &amp; complaints</button>
+    <button type="button" data-tab="records" aria-pressed="false">Stock, check &amp; export</button>
+    <button type="button" data-tab="settings" aria-pressed="false">Settings</button>
+  </nav>
+
+  <!-- ───────── vault ───────── -->
+  <section class="card panel" id="panel-vault">
+    <h2>Form MD-42 registration certificates</h2>
+    <p class="hint">MD-42 is the State Licensing Authority's <strong>registration certificate</strong> to sell, stock, exhibit or distribute medical devices, granted on a Form MD-41 application (rule 87A). It is not a CDSCO licence and it has <strong>no expiry date</strong>: it stays valid while a retention fee is paid before each five years from its date of issue (rule 87C). Form MD-43 is the <strong>inspection book</strong> the officer writes in; it stays at the premises as a bound, stamped book and is not kept here.</p>
+    <div id="cert-list"></div>
+    <p class="empty" id="cert-empty" hidden>No certificate recorded yet. Type one in from the paper below.</p>
+
+    <h3 class="sub" id="cert-form-title">Add a certificate</h3>
+    <form id="cert-form" class="grid-form" novalidate>
+      <input type="hidden" id="cert-id">
+      <div class="field"><label for="cert-no">Registration number <span class="hint">as printed on Form MD-42</span></label><input id="cert-no" autocomplete="off"></div>
+      <div class="field"><label for="cert-issue">Date of issue <span class="hint">the five years count from this day</span></label><input type="date" id="cert-issue"></div>
+      <div class="field wide"><label for="cert-premises">Premises registered <span class="hint">each premises has its own certificate</span></label><input id="cert-premises" autocomplete="off"></div>
+      <div class="field"><label for="cert-authority">Issued by <span class="hint">State Licensing Authority, office</span></label><input id="cert-authority" autocomplete="off"></div>
+      <div class="field"><label for="cert-person">Competent person named on it</label><input id="cert-person" autocomplete="off"></div>
+      <div class="field wide"><label for="cert-kept">Where the paper is kept <span class="hint">rule 87B(1): displayed where the public can see it</span></label><input id="cert-kept" autocomplete="off"></div>
+      <div class="field wide"><label for="cert-note">Note</label><input id="cert-note" autocomplete="off"></div>
+      <div class="btnrow wide"><button class="btn primary" type="submit">Save certificate</button><button class="btn ghost" type="button" id="cert-reset">Clear form</button></div>
+    </form>
+  </section>
+
+  <!-- ───────── devices ───────── -->
+  <section class="card panel" id="panel-devices" hidden>
+    <h2>Device master</h2>
+    <p class="hint">Every purchase and sale copies the device's details as they stand when it is recorded. Correcting a device here does not change entries already made; the list shows which entries still carry the old details. The risk class is the one on the label, the maker's or importer's licence, or CDSCO's classification list: this tool does not guess it.</p>
+    <form id="dev-form" class="grid-form" novalidate>
+      <input type="hidden" id="dev-id">
+      <div class="field"><label for="dev-name">Device name <span class="hint">as on the label</span></label><input id="dev-name" autocomplete="off" placeholder="e.g. blood glucose meter"></div>
+      <div class="field"><label for="dev-model">Model or catalogue number</label><input id="dev-model" autocomplete="off"></div>
+      <div class="field"><label for="dev-class">Risk class</label>
+        <select id="dev-class">
+          <option value="">Choose…</option>
+          <option value="A">Class A, low risk</option>
+          <option value="B">Class B, low moderate risk</option>
+          <option value="C">Class C, moderate high risk</option>
+          <option value="D">Class D, high risk</option>
+          <option value="unknown">Not yet checked</option>
+        </select></div>
+      <div class="field"><label for="dev-unit">Counted in <span class="hint">pieces, boxes of 50, strips…</span></label><input id="dev-unit" autocomplete="off"></div>
+      <div class="field"><label for="dev-role">The name below is the</label>
+        <select id="dev-role">
+          <option value="">Choose…</option>
+          <option value="manufacturer">Manufacturer</option>
+          <option value="importer">Importer</option>
+        </select></div>
+      <div class="field"><label for="dev-maker">Manufacturer or importer name</label><input id="dev-maker" autocomplete="off"></div>
+      <div class="field wide"><label for="dev-maker-addr">Their address <span class="hint">rule 87B(5) asks for it on every record</span></label><input id="dev-maker-addr" autocomplete="off"></div>
+      <div class="field"><label for="dev-udi">UDI <span class="hint">only if the label carries one</span></label><input id="dev-udi" autocomplete="off"></div>
+      <div class="field check"><input type="checkbox" id="dev-ivd"><label for="dev-ivd">In vitro diagnostic device</label></div>
+      <div class="field wide"><label for="dev-note">Note</label><input id="dev-note" autocomplete="off"></div>
+      <div class="btnrow wide"><button class="btn primary" type="submit">Save device</button><button class="btn ghost" type="button" id="dev-reset">Clear form</button></div>
+    </form>
+    <div id="dev-list"></div>
+    <p class="empty" id="dev-empty" hidden>No devices yet. Add each device you buy or sell above.</p>
+  </section>
+
+  <!-- ───────── purchases ───────── -->
+  <section class="card panel" id="panel-purchases" hidden>
+    <h2>Record a purchase</h2>
+    <p class="hint">Rule 87B(4): buy only from an importer, a licensed manufacturer or a registered or licensed entity. Rule 87B(5): record the device, quantity, the maker's or importer's name and address, the batch or lot number and the expiry date where there is one. Device details come from the device master.</p>
+    <form id="pur-form" class="grid-form" novalidate>
+      <div class="field"><label for="pur-device">Device</label><select id="pur-device"><option value="">Choose…</option></select></div>
+      <div class="field"><label for="pur-date">Invoice date</label><input type="date" id="pur-date"></div>
+      <div class="field"><label for="pur-batch">Batch or lot number</label><input id="pur-batch" autocomplete="off"></div>
+      <div class="field"><label for="pur-expiry">Expiry date <span class="hint">month-only label: check with the supplier which day</span></label><input type="date" id="pur-expiry"></div>
+      <div class="field check"><input type="checkbox" id="pur-noexpiry"><label for="pur-noexpiry">This device has no expiry date</label></div>
+      <div class="field"><label for="pur-qty">Quantity <span class="hint" id="pur-unit">whole units</span></label><input id="pur-qty" inputmode="numeric" autocomplete="off" placeholder="e.g. 1,000"></div>
+      <div class="field"><label for="pur-party">Supplier</label><input id="pur-party" autocomplete="off"></div>
+      <div class="field"><label for="pur-addr">Supplier's address</label><input id="pur-addr" autocomplete="off"></div>
+      <div class="field"><label for="pur-lic">Supplier's licence or registration no.</label><input id="pur-lic" autocomplete="off"></div>
+      <div class="field"><label for="pur-inv">Supplier's invoice number</label><input id="pur-inv" autocomplete="off"></div>
+      <div class="field check"><input type="checkbox" id="pur-opening"><label for="pur-opening">Opening stock: bought before this register began</label></div>
+      <div class="field"><label for="pur-by">Recorded by</label><input id="pur-by" autocomplete="off"></div>
+      <div class="field wide"><label for="pur-note">Note</label><input id="pur-note" autocomplete="off"></div>
+      <div class="btnrow wide"><button class="btn primary" type="submit">Record purchase</button></div>
+    </form>
+    <h3 class="sub">Purchase register</h3>
+    <div id="pur-list"></div>
+  </section>
+
+  <!-- ───────── sales ───────── -->
+  <section class="card panel" id="panel-sales" hidden>
+    <h2>Record a sale</h2>
+    <p class="hint">Choose the batch from stock, so a sale can always be traced back to its purchase. A recall can reach only a buyer whose name and address are on the record.</p>
+    <form id="sale-form" class="grid-form" novalidate>
+      <div class="field"><label for="sale-device">Device</label><select id="sale-device"><option value="">Choose…</option></select></div>
+      <div class="field"><label for="sale-batch">Batch <span class="hint">in stock, with expiry</span></label><select id="sale-batch"><option value="">Choose a device first</option></select></div>
+      <div class="field"><label for="sale-date">Sale invoice date</label><input type="date" id="sale-date"></div>
+      <div class="field"><label for="sale-qty">Quantity <span class="hint" id="sale-unit">whole units</span></label><input id="sale-qty" inputmode="numeric" autocomplete="off"></div>
+      <div class="field"><label for="sale-party">Buyer</label><input id="sale-party" autocomplete="off"></div>
+      <div class="field"><label for="sale-addr">Buyer's address</label><input id="sale-addr" autocomplete="off"></div>
+      <div class="field"><label for="sale-lic">Buyer's licence or registration no. <span class="hint">if a trade buyer</span></label><input id="sale-lic" autocomplete="off"></div>
+      <div class="field"><label for="sale-inv">Sale invoice or bill number</label><input id="sale-inv" autocomplete="off"></div>
+      <div class="field"><label for="sale-by">Recorded by</label><input id="sale-by" autocomplete="off"></div>
+      <div class="field wide"><label for="sale-note">Note</label><input id="sale-note" autocomplete="off"></div>
+      <div class="field check wide"><input type="checkbox" id="sale-expired"><label for="sale-expired">Record a sale after the batch's expiry date (say why in the note)</label></div>
+      <div class="btnrow wide"><button class="btn primary" type="submit">Record sale</button></div>
+    </form>
+    <h3 class="sub">Sale register</h3>
+    <div id="sale-list"></div>
+  </section>
+
+  <!-- ───────── recalls ───────── -->
+  <section class="card panel" id="panel-recalls" hidden>
+    <h2>Who received this batch?</h2>
+    <p class="hint">Type the batch or lot from the recall notice. It is matched with case, spaces and punctuation ignored. Batches that are close but not the same are listed beside the answer; check each against the notice. Leave the batch empty to trace every batch of a device.</p>
+    <form id="trace-form" class="grid-form" novalidate>
+      <div class="field"><label for="trace-device">Device <span class="hint">or any device</span></label><select id="trace-device"><option value="">Any device</option></select></div>
+      <div class="field"><label for="trace-batch">Batch or lot number</label><input id="trace-batch" autocomplete="off"></div>
+      <div class="btnrow wide"><button class="btn primary" type="submit">Trace</button><a class="btn ghost" id="trace-csv" href="api/trace.csv" hidden>Download customer list (CSV)</a></div>
+    </form>
+    <div id="trace-out"></div>
+
+    <h3 class="sub">Record a recall notice or a complaint</h3>
+    <form id="rc-form" class="grid-form" novalidate>
+      <div class="field"><label for="rc-kind">Kind</label><select id="rc-kind"><option value="recall">Recall notice received</option><option value="complaint">Complaint received</option></select></div>
+      <div class="field"><label for="rc-device">Device</label><select id="rc-device"><option value="">Choose…</option></select></div>
+      <div class="field"><label for="rc-batch">Batch or lot <span class="hint">empty = every batch</span></label><input id="rc-batch" autocomplete="off"></div>
+      <div class="field"><label for="rc-date">Date of notice or complaint</label><input type="date" id="rc-date"></div>
+      <div class="field"><label for="rc-party">From <span class="hint">maker, importer, regulator or complainant</span></label><input id="rc-party" autocomplete="off"></div>
+      <div class="field"><label for="rc-ref">Notice reference <span class="hint">needed for a recall</span></label><input id="rc-ref" autocomplete="off"></div>
+      <div class="field"><label for="rc-by">Recorded by</label><input id="rc-by" autocomplete="off"></div>
+      <div class="field wide"><label for="rc-note">What it says</label><textarea id="rc-note" rows="2"></textarea></div>
+      <div class="btnrow wide"><button class="btn primary" type="submit">Record</button></div>
+    </form>
+
+    <h3 class="sub">Recall and complaint log</h3>
+    <div id="rc-list"></div>
+    <form id="note-form" class="grid-form" novalidate hidden>
+      <h3 class="sub wide" id="note-title">Follow-up note</h3>
+      <input type="hidden" id="note-ref">
+      <div class="field"><label for="note-date">Date</label><input type="date" id="note-date"></div>
+      <div class="field"><label for="note-by">Recorded by</label><input id="note-by" autocomplete="off"></div>
+      <div class="field wide"><label for="note-text">What was done <span class="hint">e.g. customer telephoned, units returned</span></label><textarea id="note-text" rows="2"></textarea></div>
+      <div class="btnrow wide"><button class="btn primary" type="submit">Add note</button><button class="btn ghost" type="button" id="note-cancel">Close</button></div>
+    </form>
+  </section>
+
+  <!-- ───────── records ───────── -->
+  <section class="card panel" id="panel-records" hidden>
+    <h2>Stock on hand, by batch</h2>
+    <p class="hint">Worked out by replaying every purchase, sale and correction. Nothing here is a stored total. Count the shelf against it.</p>
+    <div id="stock-list"></div>
+
+    <h3 class="sub">Check the register has not been changed</h3>
+    <p class="hint">Every entry carries a SHA-256 hash of its own contents and of the entry before it. Checking re-works every hash and names the first entry that does not hold up. Write down the head hash after each inspection or month end; checking against it also catches entries cut off the end.</p>
+    <form id="verify-form" class="grid-form" novalidate>
+      <div class="field wide"><label for="verify-head">Head hash you wrote down <span class="hint">optional</span></label><input id="verify-head" autocomplete="off" spellcheck="false"></div>
+      <div class="btnrow wide"><button class="btn primary" type="submit">Check the register</button></div>
+    </form>
+    <div id="verify-out"></div>
+
+    <h3 class="sub">Export for an inspection</h3>
+    <p class="note" id="layout-note"></p>
+    <div class="btnrow"><a class="btn ghost" href="api/purchases.csv">Purchase register (CSV)</a><a class="btn ghost" href="api/sales.csv">Sale register (CSV)</a></div>
+    <p class="hint" id="keep-note"></p>
+
+    <h3 class="sub">Cancel an entry recorded in error</h3>
+    <p class="hint">Nothing is ever edited or deleted. A correction is a new entry that cancels the whole of one earlier entry and says why; the original stays, marked. Then record it again correctly.</p>
+    <form id="rev-form" class="grid-form" novalidate>
+      <div class="field"><label for="rev-seq">Entry number</label><input id="rev-seq" inputmode="numeric" autocomplete="off"></div>
+      <div class="field"><label for="rev-by">Cancelled by</label><input id="rev-by" autocomplete="off"></div>
+      <div class="field wide"><label for="rev-reason">Why</label><input id="rev-reason" autocomplete="off"></div>
+      <div class="btnrow wide"><button class="btn primary" type="submit">Cancel this entry</button></div>
+    </form>
+  </section>
+
+  <!-- ───────── settings ───────── -->
+  <section class="card panel" id="panel-settings" hidden>
+    <h2>Business and figures</h2>
+    <form id="biz-form" class="grid-form" novalidate>
+      <div class="field"><label for="biz-name">Business name <span class="hint">printed on the exports</span></label><input id="biz-name" autocomplete="organization"></div>
+      <div class="field"><label for="biz-addr">Address</label><input id="biz-addr" autocomplete="street-address"></div>
+      <div class="btnrow wide"><button class="btn primary" type="submit">Save</button></div>
+    </form>
+
+    <h3 class="sub">Figures the reminders use</h3>
+    <p class="hint" id="params-source"></p>
+    <p class="note" id="params-differ" hidden></p>
+    <form id="params-form" class="grid-form" novalidate>
+      <div class="field"><label for="p-fee">Retention fee, rupees <span class="hint">Second Schedule entry 53</span></label><input id="p-fee" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="p-years">Retention period, years <span class="hint">rule 87C(1)</span></label><input id="p-years" inputmode="numeric" autocomplete="off"></div>
+      <div class="field"><label for="p-late">Late fee, per cent of the fee per month or part <span class="hint">rule 87C(1) proviso</span></label><input id="p-late" inputmode="decimal" autocomplete="off"></div>
+      <div class="field"><label for="p-months">Late-payment window, months <span class="hint">then deemed cancelled</span></label><input id="p-months" inputmode="numeric" autocomplete="off"></div>
+      <div class="field"><label for="p-keep">Keep records, years from the last entry <span class="hint">rule 87B(7)</span></label><input id="p-keep" inputmode="numeric" autocomplete="off"></div>
+      <div class="field"><label for="p-lead">Remind me, days before the fee is due <span class="hint">your choice, not law</span></label><input id="p-lead" inputmode="numeric" autocomplete="off"></div>
+      <div class="btnrow wide"><button class="btn primary" type="submit">Save figures</button><button class="btn ghost" type="button" id="params-default">Put back the printed figures</button></div>
+    </form>
+    <p class="note">Penalties for selling without a registration are not shown. Changes to the Drugs and Cosmetics Act, 1940 under the Jan Vishwas 2026 law are reported, but their start date could not be confirmed when this tool was built (December 2026), so no fine amount is printed here.</p>
+  </section>
+
+  <section class="card panel scope">
+    <h2 class="sub">What this tool does not do</h2>
+    <p class="hint">It does not apply for, file or renew anything, and it does not make anyone compliant. It holds only what you type in: a purchase, sale or payment you do not record cannot show up in a stock figure, a trace or a reminder. Your data stays in one file on this computer; two computers do not share it. Rule 87(1A) asks for an MD-42 from a seller who does not already hold a sale licence under rule 87(1); this tool does not decide which one you need.</p>
+  </section>
+</main>
+
+<footer class="foot"><div class="wrap"><span>Part of <a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">Open MSME</a>. MIT licence.</span><span>Nothing leaves this computer.</span></div></footer>
+
+<script src="assets/ui.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>

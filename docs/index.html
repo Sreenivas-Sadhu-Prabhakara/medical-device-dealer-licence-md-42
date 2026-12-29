@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; base-uri 'self'; img-src 'self' data:; style-src 'self'; script-src 'self'; font-src 'self'; form-action 'self'">
+<title>Medical Device Dealer: MD-42 Registration &amp; Sale Records · Open MSME</title>
+<meta name="description" content="A free, offline tool for Indian medical device sellers: keep the Form MD-42 registration certificate and its five-yearly retention fee, purchase and sale records with batch, expiry and maker, and a recall log that finds which customers received an affected batch.">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<script src="assets/theme-init.js"></script>
+<link rel="stylesheet" href="assets/style.css">
+<link rel="stylesheet" href="assets/accent.css">
+</head>
+<body>
+
+<header class="topbar">
+  <div class="wrap">
+    <span class="brand"><span class="dot"></span> MD-42 Dealer Records <span class="tag">Open MSME</span></span>
+    <span class="sp"></span>
+    <a class="home" href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a>
+    <button class="themer" type="button" data-themer>Theme</button>
+  </div>
+</header>
+
+<main class="wrap">
+
+  <section class="hero">
+    <p class="eyebrow">Health · India · medical device sellers</p>
+    <h1>MD-42 registration, device purchase and sale records, and recall trace</h1>
+    <p class="lede">Since the Medical Devices (Fifth Amendment) Rules 2022, a shop or distributor that sells medical devices without a drug sale licence needs a Form MD-42 registration certificate, and has to keep purchase and sale records with the batch, the expiry and the maker. This tool keeps them, on your own computer, and answers the question a recall asks: who did we sell that batch to?</p>
+    <div class="who">
+      <span class="pill">Wholesalers, distributors, retailers of medical devices</span>
+      <span class="pill reg">Medical Devices Rules 2017, rules 87A–87D</span>
+      <span class="pill">One program, runs on your own machine</span>
+    </div>
+  </section>
+
+  <div class="prose">
+
+    <h2>What it does</h2>
+    <div class="featgrid">
+      <div class="feat"><h3>MD-42 vault</h3><p>Each premises' registration certificate, with the retention fee that falls due before every five years from the date of issue, the late fee if it is overdue, and a loud warning once the certificate is deemed cancelled.</p></div>
+      <div class="feat"><h3>Device master</h3><p>Each device with its risk class (A, B, C or D, as you read it off the label or licence), the manufacturer or importer and their address, an optional UDI, and the unit it is counted in.</p></div>
+      <div class="feat"><h3>Purchase and sale registers</h3><p>Every movement with batch or lot, expiry, quantity and maker. Entries cannot be edited or deleted: a mistake is cancelled by a new entry that says why. Stock is always worked out from the entries, never stored.</p></div>
+      <div class="feat"><h3>Recall and complaint log</h3><p>Record a recall notice or complaint, then trace the batch: every customer who received it, with address and invoice, how much is still on your shelf, and the batches that only look like it.</p></div>
+    </div>
+    <p>Every entry carries a SHA-256 hash of its own contents and of the entry before it. <strong>Check the register</strong> re-works every hash and names the first entry that has been altered, removed or back-dated. Write the head hash down after each inspection, and a register cut short at the end is caught too.</p>
+
+    <h2>Who it's for</h2>
+    <p>Wholesalers, distributors and retail shops that sell medical devices in India: glucose meters and strips, BP monitors, thermometers, surgical consumables, implants, in vitro diagnostic kits. Most of them never had to keep a statutory register for these goods before 2022. If you already have a separate tool for medicines, see <a href="https://sreenivas-sadhu-prabhakara.github.io/schedule-h1-sale-register/">Schedule H1 Sale Register</a>; for watching stock approach its expiry date, see <a href="https://sreenivas-sadhu-prabhakara.github.io/batch-near-expiry-guardian/">Batch &amp; Near-Expiry Guardian</a>. This tool does not repeat either.</p>
+
+    <h2>The rules it implements</h2>
+    <p>All from the <strong>Medical Devices (Fifth Amendment) Rules, 2022, G.S.R. 754(E), 30 September 2022</strong>, which inserted rules 87A to 87D and Forms MD-41, MD-42 and MD-43 into the Medical Devices Rules, 2017. Read from the <a href="https://cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/mdsale.pdf">CDSCO copy</a> on 29 December 2026.</p>
+    <ul>
+      <li><strong>Rule 87A:</strong> apply on Form MD-41 to the State Licensing Authority; the registration certificate is granted on <strong>Form MD-42</strong>. It is a registration certificate, not a CDSCO licence.</li>
+      <li><strong>Rule 87B(4):</strong> buy only from an importer, a licensed manufacturer or a registered or licensed entity. The purchase form asks for the supplier's licence or registration number.</li>
+      <li><strong>Rule 87B(5):</strong> records of purchases and sales showing the names and quantities of the devices, the names and addresses of the manufacturers or importers, the batch or lot number and the expiry date (if applicable). Every entry here has those fields.</li>
+      <li><strong>Rule 87B(7):</strong> keep the registers and records for not less than two years from the last entry. The tool says the earliest date that is.</li>
+      <li><strong>Rule 87B(8):</strong> keep an inspection book in <strong>Form MD-43</strong>. That is a stamped, bound book kept at the premises; this tool does not replace it.</li>
+      <li><strong>Rule 87C(1):</strong> MD-42 is valid in perpetuity, subject to a retention fee (Second Schedule entry 53: <strong>Rs 3,000</strong>) before completion of five years from the date of issue; paid late, a late fee of <strong>2 per cent of the retention fee for every month or part of a month</strong>, within six months; unpaid after that, the certificate is <strong>deemed cancelled</strong>.</li>
+      <li><strong>Rule 4:</strong> devices are in classes A (low), B (low moderate), C (moderate high) and D (high risk). The tool records the class you enter and never guesses it.</li>
+    </ul>
+    <p><strong>How the tool reads the five years.</strong> "Before completion of the period of five years from the date of its issue" is counted as ending on the day before the fifth anniversary of issue (issued 15 March 2023: pay by 14 March 2028), which is a day on the safe side of counting to the anniversary itself. The rule is read as recurring every five years from the date of issue. A late month is counted from the due date: the day after it up to the same date a month on is one month.</p>
+    <p><strong>What it does not print.</strong> No penalty for selling without registration. Changes to the Drugs and Cosmetics Act, 1940 under the Jan Vishwas 2026 law are reported, but their start date could not be confirmed when this tool was built, so no fine amount appears anywhere.</p>
+
+    <h2>A worked example (made up)</h2>
+    <p class="note">The business, the batch and the customers below are invented to show the arithmetic. Do not copy any of these figures.</p>
+    <p><strong>The certificate.</strong> An MD-42 issued on 1 December 2021. The first five years end on 30 November 2026. On 29 December 2026 no payment is recorded, so the fee is 29 days late, which is one month or part. Rs 3,000 + 2% × Rs 3,000 × 1 = <strong>Rs 3,060.00</strong>. If it is still unpaid after <strong>30 May 2027</strong> (six months on from 30 November), the certificate is deemed cancelled.</p>
+    <p><strong>The recall.</strong> Batch <code>LOT-A7</code> of a glucose meter was bought twice, as 1,200 units and then 300 units typed as <code>lot a7</code>. The tool treats these as one batch of <strong>1,500</strong> and flags that it was typed two ways. 250 were sold to one hospital and 40 to a clinic. A 10-unit sale entered against the wrong batch was cancelled. The importer's recall notice names batch <code>LOT A7</code>. The trace says: <strong>2 customers, 290 units sold, 1,210 should be on the shelf</strong>. It lists the cancelled sale struck through, and separately lists batch <code>L0T-A7</code> (a zero, not an O, 100 units on hand) as a look-alike that is <em>not</em> counted, for you to check against the notice.</p>
+    <p>Had the notice named a batch the tool has no record of, it would not say "nobody affected". It says the batch is <strong>not in this tool's records</strong>, and tells you to check your paper invoices.</p>
+
+    <h2>Install and run</h2>
+    <ol class="steps">
+      <li>Install Go 1.25 or later.</li>
+      <li>Get the source and build it:
+<pre tabindex="0">git clone https://github.com/sreenivas-sadhu-prabhakara/medical-device-dealer-licence-md-42
+cd medical-device-dealer-licence-md-42
+go build -o md42 .</pre></li>
+      <li>Run it, and open the address it prints:
+<pre tabindex="0">./md42 -addr 127.0.0.1:8080 -data ./md42-records.json</pre></li>
+    </ol>
+    <p>Everything is kept in that one JSON file, readable only by your own user account. Back it up as you would your accounts. Two computers do not share it.</p>
+
+    <div class="note">
+      <p><strong>Scope.</strong> This tool keeps records. It does not apply for, renew or file anything, it connects to no government system, and it does not make anyone compliant. It knows only what you type: a purchase or sale you did not record cannot appear in a stock figure or a recall trace, and a retention fee paid but not entered still shows as unpaid. The export layout is this tool's own: rule 87B(5) lists what the records must show, but not a column layout. Confirm every fee and date with your State Licensing Authority.</p>
+    </div>
+  </div>
+</main>
+
+<footer class="foot">
+  <div class="wrap">
+    <span>Open MSME · free tools for small businesses · MIT licensed</span>
+    <span><a href="https://sreenivas-sadhu-prabhakara.github.io/openmsme/">All tools</a></span>
+  </div>
+</footer>
+
+<script src="assets/ui.js"></script>
+</body>
+</html>
