@@ -27,7 +27,7 @@ Wholesalers, distributors and retailers of medical devices in India (monitors, g
 | Rule 87B(7) | Keep records not less than **2 years from the last entry**; the tool shows the earliest such date | same |
 | Rule 87B(8), Form MD-43 | Named as the inspection book kept at the premises; **not** kept by this tool | same |
 | Rule 87C(1) and Second Schedule entry 53 | Retention fee **Rs 3,000** before completion of **5 years** from the date of issue; late fee **2% per month or part**, within **6 months**; then **deemed cancelled** | same |
-| Second Schedule entry 52 | Registration fee Rs 3,000: shown for information only, not used in any calculation | same |
+| Second Schedule entry 52 | Registration fee Rs 3,000: stated in this README for information; the tool does not use it | same |
 | Medical Devices Rules 2017, rule 4 | Risk classes A (low), B (low moderate), C (moderate high), D (high) | https://cdsco.gov.in/opencms/resources/UploadCDSCOWeb/2022/m_device/mdr,%202017%20(1).pdf |
 
 The draft of the same rules (G.S.R. 104(E), 9 Feb 2022) is the PDF often cited; this tool uses the final G.S.R. 754(E) text. All figures live in one file, `internal/mdr/params.go`, and can be changed under Settings. The page says plainly when they differ from the printed figures.
