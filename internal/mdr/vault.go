@@ -57,6 +57,9 @@ func (c Certificate) Normalise() (Certificate, error) {
 	if day == "" {
 		return c, fmt.Errorf("type the date of issue printed on the Form MD-42: the retention fee is counted from it")
 	}
+	if day < MD42From {
+		return c, fmt.Errorf("date of issue %s is before Form MD-42 existed: G.S.R. 754(E) brought it in on %s. Check the date printed on the certificate", day, MD42From)
+	}
 	c.IssueDate = day
 	if c.Payments == nil {
 		c.Payments = []Payment{}

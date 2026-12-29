@@ -130,16 +130,17 @@ func TestParamsEditValidatesAndRoundTrips(t *testing.T) {
 
 func TestCertificateAndPaymentThroughAPI(t *testing.T) {
 	h := newHarness(t)
+	h.now = time.Date(2027, 10, 29, 6, 0, 0, 0, time.UTC)
 	var c mdr.Certificate
-	if code := h.do("PUT", "/api/certificate", mdr.Certificate{RegistrationNo: "MH/MD42/1", Premises: "Shop", IssueDate: "2021-12-01"}, &c); code != 200 {
+	if code := h.do("PUT", "/api/certificate", mdr.Certificate{RegistrationNo: "MH/MD42/1", Premises: "Shop", IssueDate: "2022-10-01"}, &c); code != 200 {
 		t.Fatal(code)
 	}
 	st := h.state()
-	// Issued 1 Dec 2021: the first five years end on 30 Nov 2026, so on 29 Dec 2026 it is one month (or part) late.
-	if got := st.Certificates[0].Retention; got.State != mdr.StateLate || got.Next.Due != "2026-11-30" || got.Next.Total != 306000 {
+	// Issued 1 Oct 2022: the first five years end on 30 Sep 2027, so on 29 Oct 2027 it is one month (or part) late.
+	if got := st.Certificates[0].Retention; got.State != mdr.StateLate || got.Next.Due != "2027-09-30" || got.Next.Total != 306000 {
 		t.Fatalf("retention %+v", got)
 	}
-	if code := h.do("POST", "/api/payment", paymentRequest{CertificateID: c.ID, Period: 1, PaidOn: "2026-12-20"}, nil); code != 200 {
+	if code := h.do("POST", "/api/payment", paymentRequest{CertificateID: c.ID, Period: 1, PaidOn: "2027-10-20"}, nil); code != 200 {
 		t.Fatal(code)
 	}
 	r := h.state().Certificates[0].Retention
@@ -208,5 +209,31 @@ func TestTamperedFileOpensAndReportsBreak(t *testing.T) {
 	h.open()
 	if v := h.state().Verify; v.OK || v.BreakAtSeq != 1 {
 		t.Fatalf("tampered file verified: %+v", v)
+	}
+}
+
+// Review: "{}" or "null" in the data file opened as an empty register with a
+// clean chain check, hiding the loss of every record.
+func TestDataFileWithNoRegisterRefused(t *testing.T) {
+	path := filepath.Join(t.TempDir(), "d.json")
+	for _, body := range []string{"{}", "null", `{"business":{}}`} {
+		os.WriteFile(path, []byte(body), 0o600)
+		if _, err := OpenStore(path); err == nil {
+			t.Errorf("%s opened as a register", body)
+		}
+	}
+	h := newHarness(t)
+	h.do("PUT", "/api/business", mdr.Business{Name: "B"}, nil)
+	if _, err := OpenStore(h.path); err != nil {
+		t.Fatalf("a file this tool saved was refused: %v", err)
+	}
+}
+
+// Review: .grid-form and .btn set display, which beat the hidden attribute, so
+// the follow-up note form showed with no recall chosen and Close did nothing.
+func TestHiddenAttributeWinsInCSS(t *testing.T) {
+	css, err := webFiles.ReadFile("web/assets/app.css")
+	if err != nil || !strings.Contains(string(css), "[hidden] { display: none !important; }") {
+		t.Fatal("app.css does not make [hidden] win over display rules")
 	}
 }

@@ -14,6 +14,11 @@ import "fmt"
 // https://cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/mdsale.pdf
 const SourceGSR754 = "Medical Devices (Fifth Amendment) Rules 2022, G.S.R. 754(E), 30 Sep 2022"
 
+// MD42From is the day Form MD-42 came into being: rule 1(ii) of G.S.R. 754(E)
+// brings it into force on publication in the Gazette, 30 September 2022. No
+// MD-42 can carry an earlier date of issue.
+const MD42From = "2022-09-30"
+
 // SourceURL is the copy of G.S.R. 754(E) the figures were read from.
 const SourceURL = "https://cdsco.gov.in/opencms/export/sites/CDSCO_WEB/Pdf-documents/mdsale.pdf"
 

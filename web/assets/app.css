@@ -89,3 +89,4 @@ table.rows button { font: inherit; font-size: .78rem; cursor: pointer; padding: 
 .foot a { text-decoration: underline; text-underline-offset: 3px; }
 .panel p.hint, .note, .flash, .chainline { overflow-wrap: anywhere; }
 .topbar .brand { white-space: nowrap; }
+[hidden] { display: none !important; } /* .grid-form and .btn set display, which would otherwise beat the hidden attribute */

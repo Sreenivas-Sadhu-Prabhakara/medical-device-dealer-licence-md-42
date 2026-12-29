@@ -153,3 +153,16 @@ func TestParamsDefaultsMatchGSR754(t *testing.T) {
 		t.Fatal("defaults should validate and differ from nothing")
 	}
 }
+
+// Review: Form MD-42 exists only since G.S.R. 754(E), 30 Sep 2022. An earlier
+// date of issue (a typo, or another licence's date) gave a false late fee or a
+// false "deemed cancelled".
+func TestIssueDateBeforeMD42ExistedRefused(t *testing.T) {
+	r := New()
+	if _, err := r.PutCertificate(Certificate{RegistrationNo: "X", Premises: "P", IssueDate: "2021-12-01"}, "2026-12-29"); err == nil {
+		t.Fatal("an MD-42 dated before 30 Sep 2022 was accepted")
+	}
+	if _, err := r.PutCertificate(Certificate{RegistrationNo: "X", Premises: "P", IssueDate: MD42From}, "2026-12-29"); err != nil {
+		t.Fatalf("the first possible day refused: %v", err)
+	}
+}

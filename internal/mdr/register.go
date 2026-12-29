@@ -8,6 +8,7 @@ import (
 	"sort"
 	"strings"
 	"time"
+	"unicode"
 )
 
 // Register is the whole of the owner's data. There is no stock figure stored
@@ -398,7 +399,7 @@ func (r *Register) Append(draft Entry, now time.Time) (Entry, error) {
 }
 
 func (r *Register) checkPurchase(e *Entry, draft Entry) error {
-	if e.Batch == "" || BatchKey(e.Batch) == "" {
+	if strings.IndexFunc(e.Batch, func(c rune) bool { return unicode.IsLetter(c) || unicode.IsDigit(c) }) < 0 {
 		return errors.New("type the batch or lot number from the label: rule 87B(5) asks for it on every record")
 	}
 	if e.Quantity <= 0 {
@@ -456,15 +457,9 @@ func (r *Register) checkSale(e *Entry, draft Entry) error {
 	if e.InvoiceRef == "" {
 		return errors.New("type the sale invoice or bill number")
 	}
-	bought := r.batchPurchases(e.DeviceID, key)
-	if len(bought) == 0 {
+	first, ok := r.firstPurchase(e.DeviceID, key)
+	if !ok {
 		return fmt.Errorf("batch %s of %s has no purchase recorded. Record the purchase first (tick opening stock if it was bought before this register began): a sale has to trace back to its supplier", e.Batch, e.DeviceName)
-	}
-	first := bought[0]
-	for _, b := range bought {
-		if b.EventDate < first.EventDate {
-			first = b
-		}
 	}
 	if e.EventDate < first.EventDate {
 		return fmt.Errorf("the sale date %s is before batch %s was first bought, on %s (entry %d)", e.EventDate, first.Batch, first.EventDate, first.Seq)
@@ -494,6 +489,23 @@ func (r *Register) batchPurchases(deviceID, key string) []Entry {
 		}
 	}
 	return out
+}
+
+// firstPurchase is the earliest-dated purchase of a batch that has not been
+// cancelled. Its spelling and expiry are the batch's, so a purchase cancelled
+// for a wrong expiry no longer speaks for the batch.
+func (r *Register) firstPurchase(deviceID, key string) (Entry, bool) {
+	bought := r.batchPurchases(deviceID, key)
+	if len(bought) == 0 {
+		return Entry{}, false
+	}
+	first := bought[0]
+	for _, b := range bought {
+		if b.EventDate < first.EventDate {
+			first = b
+		}
+	}
+	return first, true
 }
 
 // OnHand replays every entry for a batch. Each entry adds or takes away the
@@ -690,6 +702,9 @@ func (r *Register) Stock(today string) []StockRow {
 	out := make([]StockRow, 0, len(order))
 	for _, id := range order {
 		row := *rows[id]
+		if first, ok := r.firstPurchase(row.DeviceID, row.Key); ok {
+			row.Batch, row.Expiry, row.NoExpiry = first.Batch, first.Expiry, first.NoExpiry
+		}
 		row.Expired = !row.NoExpiry && row.Expiry != "" && row.Expiry < today && row.OnHand > 0
 		out = append(out, row)
 	}

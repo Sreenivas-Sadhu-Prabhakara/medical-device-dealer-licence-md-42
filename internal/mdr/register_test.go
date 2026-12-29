@@ -249,3 +249,36 @@ func TestKeepUntilTwoYearsFromLastEntry(t *testing.T) {
 		t.Fatalf("keep until %s", got)
 	}
 }
+
+// Review: a purchase cancelled because its expiry was typed wrong must stop
+// speaking for the batch. The stock list, sale picker and trace showed the
+// cancelled expiry, so expired stock went unflagged.
+func TestCorrectedExpiryReachesStockAndTrace(t *testing.T) {
+	r, d := fixture(t)
+	buy(t, r, d, "LOT-9", "2027-11-30", "2026-12-01", 100, 1) // typo: the label says 2026-12-20
+	if _, err := r.Reverse(1, "expiry typed wrong", "A", at(2)); err != nil {
+		t.Fatal(err)
+	}
+	buy(t, r, d, "lot 9", "2026-12-20", "2026-12-01", 100, 3)
+	rows := r.Stock("2026-12-29")
+	if len(rows) != 1 || rows[0].Expiry != "2026-12-20" || !rows[0].Expired || rows[0].OnHand != 100 || rows[0].Batch != "lot 9" {
+		t.Fatalf("stock after correction %+v", rows)
+	}
+	tr, err := r.Trace(d.ID, "LOT9", "2026-12-29")
+	if err != nil || len(tr.Batches) != 1 || tr.Batches[0].Expiry != "2026-12-20" {
+		t.Fatalf("trace after correction %+v %v", tr, err)
+	}
+}
+
+// Review: a batch typed as only punctuation ("-", "---") is no batch number,
+// and a recall by batch could never find it.
+func TestBatchWithNoLetterOrDigitRefused(t *testing.T) {
+	r, d := fixture(t)
+	for _, b := range []string{"-", "---", " / ", "."} {
+		if _, err := r.Append(Entry{Kind: Purchase, DeviceID: d.ID, Batch: b, Expiry: "2028-01-01", Quantity: 5, EventDate: "2026-12-01",
+			Party: "S", PartyAddress: "P", InvoiceRef: "I", RecordedBy: "A"}, at(1)); err == nil {
+			t.Errorf("batch %q accepted", b)
+		}
+	}
+	buy(t, r, d, "L-1", "2028-01-01", "2026-12-01", 5, 2)
+}
